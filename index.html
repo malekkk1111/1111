@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سورة الزمر</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Amiri', 'Traditional Arabic', sans-serif;
+            background: linear-gradient(135deg, #1a472a 0%, #2d5f3f 50%, #1b3a2e 100%);
+            color: #333;
+            line-height: 1.8;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, rgba(29, 78, 48, 0.95), rgba(21, 58, 36, 0.98));
+            backdrop-filter: blur(15px);
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: #d4af37;
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #d4af37;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #e8d7ae;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #d4af37;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+
+        .hero {
+            background: linear-gradient(135deg, rgba(21, 58, 36, 0.9), rgba(29, 78, 48, 0.85));
+            padding: 3rem 2rem;
+            text-align: center;
+            border-bottom: 3px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            color: #d4af37;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .audio-section, .tafsir-section {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            border: 2px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .section-header, .audio-title {
+            font-size: 2rem;
+            color: #1a472a;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 3px solid #d4af37;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-header i, .audio-title i {
+            color: #d4af37;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #f8f6f0 0%, #f0ede3 100%);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-3px);
+            border-color: #d4af37;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.15);
+        }
+
+        .info-card-icon {
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 1rem;
+        }
+
+        .info-card-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1a472a;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card-text {
+            color: #555;
+            font-size: 1.05rem;
+        }
+
+        .audio-player {
+            background: linear-gradient(135deg, #f8f6f0 0%, #f0ede3 100%);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .reciter-select {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            border: 2px solid #d4af37;
+            background: white;
+            color: #1a472a;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: linear-gradient(135deg, #1a472a, #2d5f3f);
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+
+        .play-btn {
+            background: #d4af37;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #1a472a;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+        }
+
+        .waveform {
+            flex: 1;
+            height: 50px;
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #d4af37, #e8d7ae);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.1s linear;
+            pointer-events: none;
+        }
+
+        .seek-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 10;
+            transform: scaleX(-1);
+        }
+
+        .wave-bars {
+            display: none;
+        }
+
+        .time-display {
+            color: #e8d7ae;
+            font-size: 1rem;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: linear-gradient(135deg, #f8f6f0 0%, #f0ede3 100%);
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .volume-control i {
+            color: #d4af37;
+            font-size: 1.3rem;
+        }
+
+        .volume-slider {
+            flex: 1;
+            height: 6px;
+            border-radius: 5px;
+            background: #d4af37;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1a472a;
+            cursor: pointer;
+        }
+
+        .volume-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #1a472a;
+            cursor: pointer;
+            border: none;
+        }
+
+        #volumePercent {
+            color: #1a472a;
+            font-weight: 600;
+            min-width: 45px;
+        }
+
+        .ayah-card {
+            background: linear-gradient(135deg, #f8f6f0 0%, #f0ede3 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-right: 5px solid #d4af37;
+            transition: all 0.3s ease;
+        }
+
+        .ayah-card:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
+        }
+
+        .ayah-number {
+            display: inline-block;
+            background: #d4af37;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .ayah-text {
+            font-size: 1.6rem;
+            color: #1a472a;
+            line-height: 2.2;
+            margin-bottom: 1.5rem;
+            font-family: 'Traditional Arabic', 'Amiri', serif;
+            text-align: justify;
+        }
+
+        .tafsir-text {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.9;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .question-box {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 1.2rem;
+            border-radius: 10px;
+            border-right: 4px solid #f57c00;
+            margin: 1rem 0;
+        }
+
+        .question-title {
+            color: #e65100;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .question-text {
+            color: #bf360c;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .lesson-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 1.2rem;
+            border-radius: 10px;
+            border-right: 4px solid #2d5f3f;
+            margin-top: 1rem;
+        }
+
+        .lesson-title {
+            color: #1a472a;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .lesson-title i {
+            color: #2d5f3f;
+        }
+
+        .lesson-text {
+            color: #2d5f3f;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, rgba(21, 58, 36, 0.98), rgba(14, 38, 24, 0.98));
+            color: #e8d7ae;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+            border-top: 3px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .footer-verse {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #d4af37;
+            font-style: italic;
+        }
+
+        .footer-text {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-creator {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #d4af37;
+            margin-top: 1rem;
+        }
+
+        .footer-sponsor {
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            color: #c9b88c;
+        }
+
+        /* AI Chat Button */
+        .chat-button {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d4af37, #b8941f);
+            border: none;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .chat-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(212, 175, 55, 0.6);
+        }
+
+        .chat-button i {
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        /* AI Chat Window */
+        .chat-window {
+            position: fixed;
+            bottom: 100px;
+            left: 30px;
+            width: 400px;
+            height: 550px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.3);
+            display: none;
+            flex-direction: column;
+            z-index: 1000;
+            overflow: hidden;
+            border: 2px solid #d4af37;
+        }
+
+        .chat-window.active {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #1a472a, #2d5f3f);
+            color: white;
+            padding: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-header-title {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .chat-header-title i {
+            color: #d4af37;
+        }
+
+        .chat-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .chat-close:hover {
+            transform: scale(1.2);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            background: #f8f6f0;
+        }
+
+        .chat-message {
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .chat-message.user {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+        }
+
+        .message-avatar.user {
+            background: #d4af37;
+            color: white;
+        }
+
+        .message-avatar.ai {
+            background: #1a472a;
+            color: #d4af37;
+        }
+
+        .message-content {
+            max-width: 75%;
+            padding: 1rem 1.2rem;
+            border-radius: 15px;
+            line-height: 1.8;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .message-content.user {
+            background: #d4af37;
+            color: white;
+            border-radius: 15px 15px 5px 15px;
+            font-size: 0.95rem;
+        }
+
+        .message-content.ai {
+            background: white;
+            color: #333;
+            border: 1px solid #e0e0e0;
+            border-radius: 15px 15px 15px 5px;
+            font-size: 0.95rem;
+        }
+
+        .message-content.ai .msg-title {
+            color: #1a472a;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .message-content.ai .msg-section {
+            margin: 1rem 0;
+        }
+
+        .message-content.ai .msg-heading {
+            color: #1a472a;
+            font-weight: 600;
+            display: block;
+            margin: 1rem 0 0.5rem 0;
+            font-size: 0.98rem;
+        }
+
+        .message-content.ai .msg-list {
+            margin: 0.5rem 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .message-content.ai .msg-list-item {
+            margin: 0.5rem 0;
+            padding-right: 1.5rem;
+            position: relative;
+            line-height: 1.7;
+        }
+
+        .message-content.ai .msg-list-item:before {
+            content: "•";
+            position: absolute;
+            right: 0;
+            color: #d4af37;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .message-content.ai .msg-verse {
+            background: linear-gradient(135deg, #f8f6f0 0%, #f0ede3 100%);
+            border-right: 3px solid #d4af37;
+            padding: 0.8rem 1rem;
+            margin: 0.8rem 0;
+            border-radius: 8px;
+            font-style: italic;
+            color: #1a472a;
+            font-weight: 500;
+        }
+
+        .message-content.ai .msg-note {
+            background: #fff9e6;
+            border-right: 3px solid #d4af37;
+            padding: 0.6rem 0.8rem;
+            margin: 0.6rem 0;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .message-content.ai p {
+            margin: 0.6rem 0;
+            line-height: 1.8;
+        }
+
+        .chat-input-container {
+            padding: 1rem;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid #d4af37;
+            border-radius: 25px;
+            outline: none;
+            font-size: 0.95rem;
+        }
+
+        .chat-send {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #d4af37;
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .chat-send:hover {
+            background: #b8941f;
+            transform: scale(1.05);
+        }
+
+        .chat-send:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 0.8rem 1rem;
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 15px;
+            width: fit-content;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #d4af37;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dot:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dot:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+            }
+            30% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .chat-window {
+                left: 10px;
+                right: 10px;
+                width: calc(100% - 20px);
+                bottom: 90px;
+            }
+
+            .chat-button {
+                left: 20px;
+                bottom: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .player-controls {
+                flex-direction: column;
+            }
+
+            .waveform {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">
+                <i class="fas fa-book-quran logo-icon"></i>
+                <span class="logo-text">سورة الزُّمَر</span>
+            </div>
+            <div class="nav-links">
+                <a onclick="scrollToSection('fadl')"><i class="fas fa-star"></i> الفضل</a>
+                <a onclick="scrollToSection('info')"><i class="fas fa-info-circle"></i> معلومات</a>
+                <a onclick="scrollToSection('audio')"><i class="fas fa-headphones"></i> استماع</a>
+                <a onclick="scrollToSection('tafsir')"><i class="fas fa-book-open"></i> التفسير</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1 class="hero-title">سُورَةُ الزُّمَر</h1>
+    </section>
+
+    <div class="container">
+        <!-- فضل السورة -->
+        <section id="fadl" class="tafsir-section">
+            <h2 class="section-header">
+                <i class="fas fa-star"></i>
+                فضل سورة الزُّمَر
+            </h2>
+            <div class="tafsir-text">
+                <strong>📿 من السنة النبوية الشريفة:</strong><br>
+                روت السيدة عائشة رضي الله عنها أن النبي ﷺ كان لا ينام حتى يقرأ سورة الزُّمَر وسورة الإسراء، وهذا يدل على عظم مكانتها.<br><br>
+                
+                <strong>🌟 آية الرجاء العظيمة:</strong><br>
+                تحتوي السورة على آية من أعظم آيات الرجاء في القرآن: "قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ" (الآية 53).<br><br>
+                
+                <strong>✨ من مقاصدها العظيمة:</strong><br>
+                السورة تركز على إخلاص التوحيد لله، وتصور مشاهد البعث والجزاء، وتبشر بسعة رحمة الله، وتدعو للتفكر في آيات الله الكونية.
+            </div>
+        </section>
+
+        <!-- معلومات السورة -->
+        <section id="info" class="tafsir-section">
+            <h2 class="section-header">
+                <i class="fas fa-info-circle"></i>
+                معلومات عن السورة المباركة
+            </h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-card-icon"><i class="fas fa-hashtag"></i></div>
+                    <h3 class="info-card-title">رقم السورة</h3>
+                    <p class="info-card-text">39</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon"><i class="fas fa-list-ol"></i></div>
+                    <h3 class="info-card-title">عدد الآيات</h3>
+                    <p class="info-card-text">75 آية</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-card-icon"><i class="fas fa-kaaba"></i></div>
+                    <h3 class="info-card-title">مكان النزول</h3>
+                    <p class="info-card-text">مكية</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- مشغل الصوت -->
+        <section id="audio" class="audio-section">
+            <h2 class="audio-title">
+                <i class="fas fa-headphones"></i>
+                استماع لسورة الزُّمَر
+            </h2>
+            <div class="audio-player">
+                <select class="reciter-select" id="reciterSelect">
+                    <option value="afs">الشيخ مشاري العفاسي</option>
+                </select>
+                <div class="player-controls">
+                    <button class="play-btn" id="playBtn">
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <div class="waveform">
+                        <div class="progress-bar" id="progressBar"></div>
+                        <input type="range" class="seek-slider" id="seekSlider" min="0" max="100" value="0">
+                    </div>
+                    <div class="time-display">
+                        <input type="number" id="ayahInput" placeholder="رقم الآية" min="1" max="75" style="width: 80px; padding: 0.3rem; text-align: center; border: 2px solid #d4af37; border-radius: 5px; background: rgba(255,255,255,0.9); color: #1a472a; font-weight: 600;">
+                    </div>
+                </div>
+                <div class="volume-control">
+                    <i class="fas fa-volume-up"></i>
+                    <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="80">
+                    <span id="volumePercent">80%</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- التفسير -->
+        <section id="tafsir" class="tafsir-section">
+            <h2 class="section-header">
+                <i class="fas fa-book-open"></i>
+                تفسير سورة الزُّمَر
+            </h2>
+
+            <!-- القسم الأول: التوحيد وإخلاص العبادة (1-11) -->
+            <div class="ayah-card">
+                <span class="ayah-number">الآيات 1-11: التوحيد وإخلاص العبادة لله وحده</span>
+                <p class="ayah-text">تَنزِيلُ الْكِتَابِ مِنَ اللَّهِ الْعَزِيزِ الْحَكِيمِ ◌ إِنَّا أَنزَلْنَا إِلَيْكَ الْكِتَابَ بِالْحَقِّ فَاعْبُدِ اللَّهَ مُخْلِصًا لَّهُ الدِّينَ...</p>
+                <div class="tafsir-text">
+                    <strong>المحور الرئيسي:</strong><br>
+                    تبدأ السورة بتقرير أن القرآن منزل من الله العزيز الحكيم، وتأمر بإخلاص العبادة لله وحده. هذا هو جوهر الرسالة، وتؤكده الآيات بالأدلة الكونية من خلق السماوات والأرض وتسخير الشمس والقمر.<br><br>
+                    
+                    <strong>النقاط الأساسية:</strong><br>
+                    • القرآن منزل من الله ووجوب إخلاص الدين له وحده - ومن الآيات الدالة: "إِنَّا أَنزَلْنَا إِلَيْكَ الْكِتَابَ بِالْحَقِّ فَاعْبُدِ اللَّهَ مُخْلِصًا لَّهُ الدِّينَ" (الآية 2)<br>
+                    • بطلان عبادة غير الله مهما كانت الحجج - ومن الآيات الدالة: "وَالَّذِينَ اتَّخَذُوا مِن دُونِهِ أَوْلِيَاءَ مَا نَعْبُدُهُمْ إِلَّا لِيُقَرِّبُونَا إِلَى اللَّهِ زُلْفَىٰ" (الآية 3)<br>
+                    • التفكر في خلق الكون دليل على وحدانية الله - ومن الآيات الدالة: "خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ بِالْحَقِّ ۖ يُكَوِّرُ اللَّيْلَ عَلَى النَّهَارِ" (الآية 5)
+                </div>
+                <div class="lesson-box">
+                    <div class="lesson-title"><i class="fas fa-lightbulb"></i> الدروس المستفادة:</div>
+                    <div class="lesson-text">
+                        • التوحيد الخالص أساس قبول العمل - ومن الآيات الدالة: "أَلَا لِلَّهِ الدِّينُ الْخَالِصُ" (الآية 3)<br>
+                        • الشرك بالله باطل بكل صوره - ومن الآيات الدالة: "إِنَّ اللَّهَ لَا يَهْدِي مَنْ هُوَ كَاذِبٌ كَفَّارٌ" (الآية 3)<br>
+                        • التأمل في الكون يقوي الإيمان - ومن الآيات الدالة: "وَسَخَّرَ الشَّمْسَ وَالْقَمَرَ ۖ كُلٌّ يَجْرِي لِأَجَلٍ مُّسَمًّى" (الآية 5)
+                    </div>
+                </div>
+            </div>
+
+            <!-- القسم الثاني: المقارنة بين المؤمن والكافر (12-31) -->
+            <div class="ayah-card">
+                <span class="ayah-number">الآيات 12-31: المقارنة بين حال المؤمنين والكافرين</span>
+                <p class="ayah-text">قُلْ إِنِّي أُمِرْتُ أَنْ أَعْبُدَ اللَّهَ مُخْلِصًا لَّهُ الدِّينَ ◌ وَأُمِرْتُ لِأَنْ أَكُونَ أَوَّلَ الْمُسْلِمِينَ...</p>
+                <div class="tafsir-text">
+                    <strong>المحور الرئيسي:</strong><br>
+                    تقارن الآيات بين طريق المؤمنين الموحدين وطريق الكافرين المشركين، وتبين عاقبة كل فريق. الخسران الحقيقي هو خسران النفس يوم القيامة، والفوز الحقيقي هو الجنة والنعيم المقيم.<br><br>
+                    
+                    <strong>النقاط الأساسية:</strong><br>
+                    • الخسران الحقيقي خسران النفس يوم القيامة - ومن الآيات الدالة: "الَّذِينَ خَسِرُوا أَنفُسَهُمْ وَأَهْلِيهِمْ يَوْمَ الْقِيَامَةِ ۗ أَلَا ذَٰلِكَ هُوَ الْخُسْرَانُ الْمُبِينُ" (الآية 15)<br>
+                    • البشرى للذين اجتنبوا الطاغوت وأنابوا - ومن الآيات الدالة: "وَالَّذِينَ اجْتَنَبُوا الطَّاغُوتَ أَن يَعْبُدُوهَا وَأَنَابُوا إِلَى اللَّهِ لَهُمُ الْبُشْرَىٰ" (الآية 17)<br>
+                    • القرآن شفاء وهداية للمؤمنين - ومن الآيات الدالة: "اللَّهُ نَزَّلَ أَحْسَنَ الْحَدِيثِ كِتَابًا مُّتَشَابِهًا مَّثَانِيَ تَقْشَعِرُّ مِنْهُ جُلُودُ الَّذِينَ يَخْشَوْنَ رَبَّهُمْ" (الآية 23)
+                </div>
+                <div class="lesson-box">
+                    <div class="lesson-title"><i class="fas fa-lightbulb"></i> الدروس المستفادة:</div>
+                    <div class="lesson-text">
+                        • الفرق الشاسع بين طريق الإيمان والكفر - ومن الآيات الدالة: "أَفَمَن شَرَحَ اللَّهُ صَدْرَهُ لِلْإِسْلَامِ فَهُوَ عَلَىٰ نُورٍ مِّن رَّبِّهِ" (الآية 22)<br>
+                        • التوحيد الخالص يجلب الطمأنينة - ومن الآيات الدالة: "ضَرَبَ اللَّهُ مَثَلًا رَّجُلًا فِيهِ شُرَكَاءُ مُتَشَاكِسُونَ وَرَجُلًا سَلَمًا لِّرَجُلٍ" (الآية 29)<br>
+                        • القرآن هداية ورحمة للمؤمنين - ومن الآيات الدالة: "ثُمَّ تَلِينُ جُلُودُهُمْ وَقُلُوبُهُمْ إِلَىٰ ذِكْرِ اللَّهِ ۚ ذَٰلِكَ هُدَى اللَّهِ" (الآية 23)
+                    </div>
+                </div>
+            </div>
+
+            <!-- القسم الثالث: كفاية الله وقدرته (32-52) -->
+            <div class="ayah-card">
+                <span class="ayah-number">الآيات 32-52: كفاية الله لعبده وقدرته المطلقة</span>
+                <p class="ayah-text">فَمَنْ أَظْلَمُ مِمَّنْ كَذَبَ عَلَى اللَّهِ وَكَذَّبَ بِالصِّدْقِ إِذْ جَاءَهُ... أَلَيْسَ اللَّهُ بِكَافٍ عَبْدَهُ...</p>
+                <div class="tafsir-text">
+                    <strong>المحور الرئيسي:</strong><br>
+                    تؤكد الآيات أن الله كاف عبده وحافظه، وتبين قدرته المطلقة على الموت والحياة. آية النوم تُظهر قدرة الله العجيبة، والشفاعة كلها ملك لله وحده.<br><br>
+                    
+                    <strong>النقاط الأساسية:</strong><br>
+                    • كفاية الله لعبده وحمايته من كل سوء - ومن الآيات الدالة: "أَلَيْسَ اللَّهُ بِكَافٍ عَبْدَهُ ۖ وَيُخَوِّفُونَكَ بِالَّذِينَ مِن دُونِهِ" (الآية 36)<br>
+                    • قدرة الله على الموت والحياة - ومن الآيات الدالة: "اللَّهُ يَتَوَفَّى الْأَنفُسَ حِينَ مَوْتِهَا وَالَّتِي لَمْ تَمُتْ فِي مَنَامِهَا" (الآية 42)<br>
+                    • الشفاعة ملك لله وحده - ومن الآيات الدالة: "قُل لِّلَّهِ الشَّفَاعَةُ جَمِيعًا ۖ لَّهُ مُلْكُ السَّمَاوَاتِ وَالْأَرْضِ" (الآية 44)
+                </div>
+                <div class="lesson-box">
+                    <div class="lesson-title"><i class="fas fa-lightbulb"></i> الدروس المستفادة:</div>
+                    <div class="lesson-text">
+                        • التوكل على الله يكفي في كل الأحوال - ومن الآيات الدالة: "وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ" (الآية 36)<br>
+                        • النوم آية تدل على قدرة الله على البعث - ومن الآيات الدالة: "فَيُمْسِكُ الَّتِي قَضَىٰ عَلَيْهَا الْمَوْتَ وَيُرْسِلُ الْأُخْرَىٰ" (الآية 42)<br>
+                        • كل شيء بيد الله وحده - ومن الآيات الدالة: "اللَّهُ يَبْسُطُ الرِّزْقَ لِمَن يَشَاءُ مِنْ عِبَادِهِ وَيَقْدِرُ لَهُ" (الآية 52)
+                    </div>
+                </div>
+            </div>
+
+            <!-- القسم الرابع: آية الرجاء والدعوة للتوبة (53-59) -->
+            <div class="ayah-card" style="border-right: 5px solid #d4af37;">
+                <span class="ayah-number" style="background: #d4af37;">الآيات 53-59: آية الرجاء العظيمة والدعوة للتوبة</span>
+                <p class="ayah-text">قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا...</p>
+                <div class="tafsir-text">
+                    <strong>المحور الرئيسي:</strong><br>
+                    هذا قلب السورة النابض بالرحمة والأمل. الآية 53 من أعظم آيات الرجاء، تفتح باب التوبة لكل مذنب مهما عظمت ذنوبه، وتدعو للمبادرة بالإنابة قبل فوات الأوان.<br><br>
+                    
+                    <strong>النقاط الأساسية:</strong><br>
+                    • رحمة الله الواسعة لكل التائبين - ومن الآيات الدالة: "قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا" (الآية 53)<br>
+                    • وجوب المبادرة بالتوبة قبل مجيء العذاب - ومن الآيات الدالة: "وَأَنِيبُوا إِلَىٰ رَبِّكُمْ وَأَسْلِمُوا لَهُ مِن قَبْلِ أَن يَأْتِيَكُمُ الْعَذَابُ" (الآية 54)<br>
+                    • عدم نفع الندم بعد الموت - ومن الآيات الدالة: "أَن تَقُولَ نَفْسٌ يَا حَسْرَتَىٰ عَلَىٰ مَا فَرَّطتُ فِي جَنبِ اللَّهِ" (الآية 56)
+                </div>
+                <div class="question-box">
+                    <div class="question-title"><i class="fas fa-question-circle"></i> لماذا هذه من أعظم آيات القرآن؟</div>
+                    <div class="question-text">قال ابن عباس رضي الله عنهما: "لم ينزل في القرآن آية أوسع من هذه الآية". وقال الحسن البصري: "هذه آية المذنبين وبشارة المسرفين".</div>
+                </div>
+                <div class="lesson-box" style="background: linear-gradient(135deg, #fff9e6 0%, #ffe9b3 100%); border-right-color: #d4af37;">
+                    <div class="lesson-title" style="color: #8b6914;"><i class="fas fa-crown"></i> الدروس المستفادة:</div>
+                    <div class="lesson-text" style="color: #8b6914;">
+                        • باب التوبة مفتوح دائماً - ومن الآيات الدالة: "إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا" (الآية 53)<br>
+                        • لا يجوز اليأس من رحمة الله - ومن الآيات الدالة: "لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ" (الآية 53)<br>
+                        • المبادرة بالتوبة واجبة قبل فوات الأوان - ومن الآيات الدالة: "مِن قَبْلِ أَن يَأْتِيَكُمُ الْعَذَابُ ثُمَّ لَا تُنصَرُونَ" (الآية 54)
+                    </div>
+                </div>
+            </div>
+
+            <!-- القسم الخامس: مشاهد يوم القيامة (60-75) -->
+            <div class="ayah-card">
+                <span class="ayah-number">الآيات 60-75: مشاهد يوم القيامة والزُّمَر إلى الجنة والنار</span>
+                <p class="ayah-text">وَيَوْمَ الْقِيَامَةِ تَرَى الَّذِينَ كَذَبُوا عَلَى اللَّهِ وُجُوهُهُم مُّسْوَدَّةٌ... وَسِيقَ الَّذِينَ اتَّقَوْا رَبَّهُمْ إِلَى الْجَنَّةِ زُمَرًا...</p>
+                <div class="tafsir-text">
+                    <strong>المحور الرئيسي:</strong><br>
+                    تختم السورة بمشاهد حية ليوم القيامة، حيث يُساق الناس زُمَراً إلى مصيرهم. النفخ في الصور مرتين، ثم الحساب العادل، ففريق للجنة في كرامة وفريق للنار في ذل.<br><br>
+                    
+                    <strong>النقاط الأساسية:</strong><br>
+                    • سوق الناس زُمَراً للجنة والنار - ومن الآيات الدالة: "وَسِيقَ الَّذِينَ كَفَرُوا إِلَىٰ جَهَنَّمَ زُمَرًا" و "وَسِيقَ الَّذِينَ اتَّقَوْا رَبَّهُمْ إِلَى الْجَنَّةِ زُمَرًا" (الآيتان 71-73)<br>
+                    • النفخ في الصور مرتين - ومن الآيات الدالة: "وَنُفِخَ فِي الصُّورِ فَصَعِقَ مَن فِي السَّمَاوَاتِ وَالْأَرْضِ إِلَّا مَن شَاءَ اللَّهُ ۖ ثُمَّ نُفِخَ فِيهِ أُخْرَىٰ" (الآية 68)<br>
+                    • الحساب العادل والقضاء بالحق - ومن الآيات الدالة: "وَأَشْرَقَتِ الْأَرْضُ بِنُورِ رَبِّهَا وَوُضِعَ الْكِتَابُ... وَقُضِيَ بَيْنَهُم بِالْحَقِّ" (الآية 69)
+                </div>
+                <div class="lesson-box">
+                    <div class="lesson-title"><i class="fas fa-lightbulb"></i> الدروس المستفادة:</div>
+                    <div class="lesson-text">
+                        • حقيقة البعث والحساب - ومن الآيات الدالة: "ثُمَّ نُفِخَ فِيهِ أُخْرَىٰ فَإِذَا هُمْ قِيَامٌ يَنظُرُونَ" (الآية 68)<br>
+                        • اختلاف مصير المؤمن والكافر - ومن الآيات الدالة: "وَقَالُوا الْحَمْدُ لِلَّهِ الَّذِي صَدَقَنَا وَعْدَهُ" و "وَقَالُوا لَوْ أَنَّا سَمِعْنَا" (الآيتان 74-71)<br>
+                        • عدل الله المطلق في الحكم - ومن الآيات الدالة: "وَقُضِيَ بَيْنَهُم بِالْحَقِّ وَهُمْ لَا يُظْلَمُونَ" (الآية 69)
+                    </div>
+                </div>
+            </div>
+
+            <!-- معلومات عامة عن السورة -->
+            <div class="ayah-card" style="background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%); border-right: 5px solid #2d5f3f;">
+                <span class="ayah-number" style="background: #2d5f3f;">معلومات عامة عن سورة الزُّمَر</span>
+                
+                <div class="tafsir-text" style="background: white;">
+                    <strong>🔸 معنى كلمة "الزُّمَر":</strong><br>
+                    الزُّمَر جمع زُمّرَة وتعني الجماعة. سُميت السورة بهذا الاسم لأن الله ذكر فيها سوق الناس يوم القيامة جماعات: زُمَراً إلى الجنة وزُمَراً إلى النار.<br><br>
+                    
+                    <strong>🔸 المحور الرئيسي للسورة:</strong><br>
+                    التوحيد الخالص وإخلاص العبادة لله وحده. تركز السورة على هذا المعنى من بدايتها إلى نهايتها، وتضرب الأمثلة، وتقيم الأدلة، وتبين العواقب.<br><br>
+                    
+                    <strong>🔸 الربط بين أجزاء السورة:</strong><br>
+                    • <strong>البداية (1-11):</strong> الدعوة إلى التوحيد وإخلاص العبادة<br>
+                    • <strong>الوسط (12-52):</strong> المقارنة بين المؤمنين والكافرين وبيان الأدلة<br>
+                    • <strong>القلب (53-59):</strong> آية الرجاء والدعوة للتوبة (رحمة الله)<br>
+                    • <strong>النهاية (60-75):</strong> مشاهد يوم القيامة والجزاء (عدل الله)<br><br>
+                    
+                    <strong>🔸 سبب النزول:</strong><br>
+                    نزلت في مكة لتثبيت قلب النبي ﷺ والمؤمنين في فترة اشتداد الأذى، وتطمئنهم بأن الله كافيهم وأن العاقبة للمتقين.<br><br>
+                    
+                    <strong>🔸 أسماء السورة:</strong><br>
+                    • <strong>الزُّمَر:</strong> الاسم المشهور (لذكر زُمَر الجنة والنار)<br>
+                    • <strong>الغُرَف:</strong> لذكر الغرف العالية للمتقين<br><br>
+                    
+                    <strong>🔸 العلاقة مع السور المجاورة:</strong><br>
+                    • <strong>قبلها سورة ص:</strong> ختمت بذكر القرآن، وبدأت الزمر بتنزيل الكتاب<br>
+                    • <strong>بعدها سورة غافر:</strong> كلاهما يتحدث عن التوحيد ومشاهد القيامة<br><br>
+                    
+                    <strong>🔸 خصائص السورة:</strong><br>
+                    • من السور المكية المتأخرة<br>
+                    • تحتوي على أعظم آية رجاء في القرآن (الآية 53)<br>
+                    • تكرر فيها الأمر بإخلاص الدين لله<br>
+                    • ختمت بمشهد عظيم من مشاهد القيامة<br><br>
+                    
+                    <strong>🔸 الدروس الكبرى من السورة:</strong><br>
+                    ✅ التوحيد الخالص أساس قبول العمل<br>
+                    ✅ رحمة الله واسعة لكل تائب<br>
+                    ✅ باب التوبة مفتوح قبل الموت<br>
+                    ✅ اليوم الآخر حق وواقع<br>
+                    ✅ الجزاء من جنس العمل
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-verse">"قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ"</div>
+        <div class="footer-creator">مالك إبراهيم © 2026</div>
+        <div class="footer-sponsor">بمساهمة فريق العمل: محمود عبد القادر • حمزة • عمر صلاح • آدم أشرف • آدم عبد الراضي</div>
+        <div class="footer-sponsor" style="margin-top: 0.5rem; font-weight: 600;">برعاية عليّين • الشيخ عبد الرحمن المرشدي</div>
+    </footer>
+
+    <!-- AI Chat Button -->
+    <button class="chat-button" id="chatButton">
+        <i class="fas fa-comments"></i>
+    </button>
+
+    <!-- AI Chat Window -->
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <div class="chat-header-title">
+                <i class="fas fa-robot"></i>
+                <span>مساعد سورة الزُّمَر</span>
+            </div>
+            <button class="chat-close" id="chatClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="chat-message">
+                <div class="message-avatar ai">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content ai">
+                    السلام عليكم! أنا مساعدك الذكي المتخصص في سورة الزُّمَر. اسألني أي سؤال عن السورة وسأجيبك من مصادر موثوقة 📖
+                </div>
+            </div>
+        </div>
+        <div class="chat-input-container">
+            <input type="text" class="chat-input" id="chatInput" placeholder="اسأل عن سورة الزمر...">
+            <button class="chat-send" id="chatSend">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const audio = new Audio();
+        const playBtn = document.getElementById('playBtn');
+        const reciterSelect = document.getElementById('reciterSelect');
+        const progressBar = document.getElementById('progressBar');
+        const seekSlider = document.getElementById('seekSlider');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volumePercent = document.getElementById('volumePercent');
+        const ayahInput = document.getElementById('ayahInput');
+
+        let isPlaying = false;
+        let currentAyah = 1;
+
+        // Set initial volume
+        audio.volume = 0.8;
+
+        // تشغيل آية محددة (مشاري العفاسي)
+        function playAyah(ayahNum) {
+            // استخدام API من EveryAyah (مشاري العفاسي)
+            const ayahUrl = `https://everyayah.com/data/Alafasy_128kbps/039${ayahNum.toString().padStart(3, '0')}.mp3`;
+            audio.src = ayahUrl;
+            audio.play();
+            playBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            isPlaying = true;
+            currentAyah = ayahNum;
+            ayahInput.value = ayahNum;
+        }
+
+        // عند كتابة رقم الآية والضغط على Enter
+        ayahInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                const ayahNum = parseInt(ayahInput.value);
+                if (ayahNum >= 1 && ayahNum <= 75) {
+                    playAyah(ayahNum);
+                } else {
+                    alert('الرجاء إدخال رقم آية صحيح من 1 إلى 75');
+                }
+            }
+        });
+
+        // عند انتهاء الآية، تشغيل الآية التالية تلقائياً
+        audio.addEventListener('ended', () => {
+            if (currentAyah < 75) {
+                // تشغيل الآية التالية تلقائياً
+                currentAyah++;
+                playAyah(currentAyah);
+            } else {
+                // انتهت السورة
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                isPlaying = false;
+                currentAyah = 1;
+                ayahInput.value = 1;
+            }
+        });
+
+        // زر التشغيل/الإيقاف
+        playBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                audio.pause();
+                playBtn.innerHTML = '<i class="fas fa-play"></i>';
+                isPlaying = false;
+            } else {
+                playAyah(currentAyah);
+            }
+        });
+
+        // شريط التقدم
+        audio.addEventListener('timeupdate', () => {
+            if (audio.duration) {
+                const progress = (audio.currentTime / audio.duration) * 100;
+                seekSlider.value = progress;
+                progressBar.style.width = progress + '%';
+            }
+        });
+
+        // التحكم في الصوت
+        volumeSlider.addEventListener('input', (e) => {
+            audio.volume = e.target.value / 100;
+            volumePercent.textContent = e.target.value + '%';
+        });
+
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                const yOffset = -100;
+                const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+                
+                window.scrollTo({
+                    top: y,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // AI Chat Functionality
+        const chatButton = document.getElementById('chatButton');
+        const chatWindow = document.getElementById('chatWindow');
+        const chatClose = document.getElementById('chatClose');
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const chatSend = document.getElementById('chatSend');
+
+        // Toggle chat window
+        chatButton.addEventListener('click', () => {
+            chatWindow.classList.toggle('active');
+        });
+
+        chatClose.addEventListener('click', () => {
+            chatWindow.classList.remove('active');
+        });
+
+        // ═══════════════════════════════════════════════════════════
+        //     نظام AI محلي ذكي جداً لسورة الزمر
+        //     خوارزميات متطورة - NLP - فهم سياق - ذاكرة محادثة
+        // ═══════════════════════════════════════════════════════════
+
+        const AdvancedZumarAI = {
+            // قاعدة المعرفة الشاملة مع 3 مستويات: short, detailed, expanded
+            knowledgeBase: {
+                فضل: {
+                    keywords: ['فضل', 'فضائل', 'مميزات', 'أهمية', 'خصائص', 'منزلة', 'مكانة', 'قيمة', 'عظمة'],
+                    short: `**فضل سورة الزمر:**\n\n• كان النبي ﷺ لا ينام حتى يقرأ سورة الزمر وسورة الإسراء كل ليلة\n• تحتوي على آية الرجاء العظيمة (الآية 53)\n• من أعظم السور في بيان التوحيد\n• نزلت لتثبيت المؤمنين في وقت الشدة`,
+                    
+                    detailed: `**فضائل سورة الزمر المفصلة:**\n\n**1. فضل قراءتها:**\n• كان النبي ﷺ لا ينام حتى يقرأ الزمر والإسراء - رواه الترمذي\n• من قرأها كان له من الأجر عظيم\n• تعين على الثبات على الدين\n\n**2. آية الرجاء (53):**\n• قال ابن عباس: "لم ينزل في القرآن آية أوسع من هذه الآية"\n• قال عمر بن الخطاب: هذه أرجى آية في كتاب الله\n• تفتح باب التوبة للعصاة مهما عظمت ذنوبهم\n\n**3. موضوعها العظيم:**\n• التوحيد الخالص وهو أساس الدين\n• إخلاص العبادة لله وحده\n• الرد على المشركين بأقوى الحجج\n\n**4. نزولها في مكة:**\n• نزلت لتثبيت المؤمنين في أشد أوقات الأذى\n• تبشر المؤمنين بالنصر والجنة\n• تحذر الكافرين من العذاب`,
+                    
+                    expanded: `**فضائل سورة الزمر - شرح موسّع وكامل:**\n\n**═══ 1. فضل قراءتها والمداومة عليها ═══**\n\n• **حديث النبي ﷺ:**\n  - كان رسول الله ﷺ لا ينام حتى يقرأ بني إسرائيل (الإسراء) والزمر\n  - رواه الإمام الترمذي في سننه\n  - هذا يدل على عظم منزلة هذه السورة\n\n• **ثواب القراءة:**\n  - لكل حرف حسنة والحسنة بعشر أمثالها\n  - تكفير الذنوب والسيئات\n  - رفع الدرجات في الجنة\n\n• **الثبات على الدين:**\n  - تعين المسلم على الثبات في وقت الفتن\n  - تقوي الإيمان واليقين بالله\n  - تزيد من صلة العبد بربه\n\n**═══ 2. آية الرجاء العظيمة (الآية 53) ═══**\n\n• **نص الآية الكامل:**\n  "قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ۚ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ"\n\n• **أقوال الصحابة:**\n  - قال ابن عباس رضي الله عنهما: "لم ينزل في القرآن آية أوسع من هذه الآية"\n  - قال عمر بن الخطاب رضي الله عنه: "هذه أرجى آية في كتاب الله تعالى"\n  - قال علي بن أبي طالب: "من أحب آية إلى قلبي"\n\n• **سبب نزولها:**\n  - نزلت في جماعة من المشركين أسرفوا في قتل المسلمين\n  - ظنوا أن الله لن يغفر لهم بسبب كثرة ذنوبهم\n  - فأنزل الله هذه الآية لتطمئن قلوبهم وتفتح باب الأمل\n\n• **عظمة الآية:**\n  - تشمل جميع الذنوب: الكبائر والصغائر\n  - لا تستثني أي ذنب مهما عظم\n  - شرطها الوحيد: التوبة الصادقة قبل الموت\n\n**═══ 3. موضوعها العظيم: التوحيد ═══**\n\n• **التوحيد أساس الدين:**\n  - هو أول ما دعا إليه الأنبياء جميعاً\n  - لا يُقبل عمل بدون توحيد\n  - سورة الزمر من أعظم السور في بيانه\n\n• **إخلاص العبادة:**\n  - "أَلَا لِلَّهِ الدِّينُ الْخَالِصُ" (آية 3)\n  - "فَاعْبُدِ اللَّهَ مُخْلِصًا لَهُ الدِّينَ" (آية 2)\n  - العبادة لا تكون إلا لله وحده\n\n• **الرد على المشركين:**\n  - إبطال عبادة الأصنام والأوثان\n  - بيان عدم نفع الوسطاء والشفعاء المزعومين\n  - إقامة الحجج العقلية على التوحيد\n\n**═══ 4. نزولها في مكة - الحكمة ═══**\n\n• **وقت النزول:**\n  - نزلت في فترة الاضطهاد الشديد للمسلمين\n  - كان المؤمنون قلة مستضعفين\n  - تعرضوا للتعذيب والإيذاء النفسي والجسدي\n\n• **تثبيت المؤمنين:**\n  - طمأنة قلوبهم بوعد الله\n  - تبشيرهم بالنصر في الدنيا والجنة في الآخرة\n  - تذكيرهم بأن العاقبة للمتقين\n\n• **التحذير للكافرين:**\n  - وصف عذابهم يوم القيامة\n  - بيان ندمهم وخسارتهم\n  - دعوتهم للتوبة قبل فوات الأوان\n\n**═══ 5. من فوائدها العملية ═══**\n\n• **في العقيدة:**\n  - ترسيخ التوحيد في القلب\n  - معرفة حقوق الله على عباده\n  - فهم معنى العبودية الحقيقية\n\n• **في العبادة:**\n  - الإخلاص في كل عمل\n  - الخوف من الرياء والشرك الخفي\n  - المداومة على الطاعات\n\n• **في السلوك:**\n  - عدم اليأس من رحمة الله مهما كانت الذنوب\n  - سرعة التوبة عند الوقوع في المعصية\n  - الثقة بوعد الله ونصره\n\n• **في الدعوة:**\n  - كيفية الرد على الشبهات\n  - إقامة الحجة بالحكمة\n  - الصبر على الأذى في سبيل الله`
+                },
+                
+                تسمية: {
+                    keywords: ['تسمية', 'سمي', 'اسم', 'لماذا', 'ليه', 'سبب', 'زمر'],
+                    short: `**سبب تسمية سورة الزمر:**\n\nسُميت "الزُّمَر" لذكر سوق الناس يوم القيامة جماعات (زُمَراً):\n• المتقون يُساقون إلى الجنة زُمَراً\n• الكافرون يُساقون إلى النار زُمَراً`,
+                    detailed: `**سبب تسمية سورة الزمر - تفصيلاً:**\n\n**1. المعنى اللغوي:**\n• الزُّمَر: جمع زُمْرَة، وهي الجماعة من الناس\n• تعني الفِرَق والجماعات المتفرقة\n\n**2. سبب التسمية:**\n• سُميت بهذا الاسم لورود كلمة "زُمَراً" في آيتين عظيمتين\n\n**الآية 71:** "وَسِيقَ الَّذِينَ كَفَرُوا إِلَى جَهَنَّمَ زُمَرًا"\n- الكافرون يُساقون جماعات متفرقة\n- كل جماعة على حسب كفرهم\n- يُساقون سوقاً عنيفاً\n\n**الآية 73:** "وَسِيقَ الَّذِينَ اتَّقَوْا رَبَّهُمْ إِلَى الْجَنَّةِ زُمَرًا"\n- المؤمنون يُساقون بكرامة وإجلال\n- كل جماعة مع نبيها أو إمامها\n- يُستقبلون بالترحيب والتكريم\n\n**3. الفرق بين الفريقين:**\n• الكافرون: يُساقون بالإهانة - أبواب جهنم مغلقة\n• المؤمنون: يُساقون بالكرامة - أبواب الجنة مفتوحة\n\n**4. الحكمة من التسمية:**\n• تذكير بمصير كل إنسان\n• التفريق بين أهل الجنة والنار\n• الترغيب والترهيب`
+                },
+                
+                رجاء: {
+                    keywords: ['رجاء', 'رحمة', 'مغفرة', 'ذنوب', 'توبة', 'أسرفوا', 'قنط', '53'],
+                    short: `**آية الرجاء (53):**\n\n"قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا"\n\n• من أوسع آيات القرآن رحمة\n• تفتح باب التوبة للعصاة`,
+                    detailed: `**آية الرجاء العظيمة - شرح كامل:**\n\n**نص الآية (53):**\n"قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ۚ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ"\n\n**1. فضلها:**\n• قال ابن عباس: "لم ينزل في القرآن آية أوسع من هذه"\n• قال عمر: هذه أرجى آية في كتاب الله\n• تُسمى آية الرجاء\n\n**2. سبب نزولها:**\n• نزلت في قوم أسرفوا في القتل والذنوب\n• كانوا يظنون أن الله لن يغفر لهم\n• فأنزل الله هذه الآية تطمئنهم\n\n**3. معاني الآية:**\n\n**"يَا عِبَادِيَ":** نداء رحمة وشفقة\n**"أَسْرَفُوا":** أكثروا من الذنوب\n**"لَا تَقْنَطُوا":** لا تيأسوا\n**"يَغْفِرُ الذُّنُوبَ جَمِيعًا":** كل الذنوب\n\n**4. شروط المغفرة:**\n• التوبة الصادقة النصوح\n• الإقلاع عن الذنب فوراً\n• الندم على ما فات\n• العزم على عدم العودة\n• قبل الموت\n\n**5. الدروس:**\n• سعة رحمة الله\n• عدم اليأس مهما عظمت الذنوب\n• باب التوبة مفتوح\n• الله يحب التوابين`
+                },
+                
+                محور: {
+                    keywords: ['محور', 'موضوع', 'تتحدث', 'تدور', 'مضمون', 'تتكلم', 'بتتكلم'],
+                    short: `**محور سورة الزمر:**\n\nالتوحيد الخالص وإخلاص العبادة لله\n\n**الموضوعات:**\n• إفراد الله بالعبادة\n• بطلان الشرك\n• المقارنة بين المؤمنين والكافرين`,
+                    detailed: `**المحور والموضوعات - بالتفصيل:**\n\n**المحور الرئيسي:**\nالتوحيد الخالص وإخلاص العبادة لله\n\n**القسم الأول (1-11): التوحيد**\n• تنزيل الكتاب من الله\n• الأمر بعبادة الله مخلصين\n• "أَلَا لِلَّهِ الدِّينُ الْخَالِصُ" (3)\n• الرد على المشركين\n\n**القسم الثاني (12-31): المقارنة**\n• حال المؤمنين وجزاؤهم\n• حال الكافرين وعذابهم\n• الفرق بين الفريقين\n\n**القسم الثالث (32-52): قدرة الله**\n• كفاية الله لعبده\n• "أَلَيْسَ اللَّهُ بِكَافٍ عَبْدَهُ" (36)\n• قدرة الله في الخلق\n\n**القسم الرابع (53-59): الرجاء**\n• آية الرجاء العظيمة\n• الدعوة للتوبة\n• التحذير من التسويف\n\n**القسم الخامس (60-75): القيامة**\n• مشاهد يوم القيامة\n• سوق المتقين للجنة زمراً\n• سوق الكافرين للنار زمراً`
+                },
+                
+                معلومات: {
+                    keywords: ['آيات', 'عدد', 'كم', 'ترتيب', 'رقم', '39', '75', 'نزول', 'مكية'],
+                    short: `**معلومات السورة:**\n\n• عدد الآيات: 75\n• رقم السورة: 39\n• النوع: مكية\n• في الأجزاء: 23 و 24`,
+                    detailed: `**معلومات تفصيلية:**\n\n**1. الترتيب:**\n• ترتيبها: 39\n• عدد آياتها: 75 آية\n• عدد كلماتها: ~1177\n• عدد حروفها: ~5000\n\n**2. مكان النزول:**\n• سورة مكية بالإجماع\n• نزلت في مكة المكرمة\n• من السور المكية المتأخرة\n\n**3. موقعها:**\n• في الجزء 23 و 24\n• في الحزب 46 و 47\n• بعد سورة ص\n• قبل سورة غافر\n\n**4. خصائصها:**\n• من السور الطوال\n• تبدأ بـ"تَنزِيلُ"\n• تنتهي بتمجيد الله\n\n**5. سبب النزول:**\n• تثبيت المؤمنين\n• الرد على المشركين\n• بيان التوحيد`
+                }
+            },
+
+            // ذاكرة المحادثة الخارقة الذكاء
+            conversationMemory: [],
+            lastTopic: null,
+            lastResponse: '',
+            detailLevel: 'short',
+            expansionRequests: 0,
+            userIntent: null,
+            semanticContext: {},
+            conversationFlow: 'zumar', // دائماً في سياق سورة الزمر
+
+            // ═══════════════════════════════════════════════════════════
+            // Context Inference Engine - محرك استنتاج السياق
+            // يفهم الأسئلة الغامضة وغير المباشرة
+            // ═══════════════════════════════════════════════════════════
+            inferContext(text) {
+                const processed = this.preprocessText(text);
+                const words = processed.split(' ');
+                
+                // استنتاج أن السؤال عن سورة الزمر من السياق
+                const implicitZumarContext = {
+                    isAboutZumar: true, // دائماً نفترض الكلام عن الزمر
+                    confidence: 0.9,
+                    topic: null,
+                    needsMoreInfo: false
+                };
+                
+                // كلمات تدل على سورة الزمر ضمنياً
+                const zumarIndicators = [
+                    'السوره', 'الصوره', 'الايات', 'النبي', 'القران',
+                    'المكية', 'المكيه', 'التفسير', 'الشرح'
+                ];
+                
+                // إذا فيه إشارة للسورة، نعرف إنها الزمر
+                if (zumarIndicators.some(ind => processed.includes(ind))) {
+                    implicitZumarContext.confidence = 1.0;
+                }
+                
+                // استنتاج الموضوع من كلمات غامضة
+                const vagueQuestions = {
+                    'ليه': ['تسمية'], // "ليه كده؟" → سبب التسمية
+                    'ازاي': ['محور', 'تسمية'],
+                    'قولي': ['فضل', 'محور'], // "قولي حاجة" → فضل أو محور
+                    'اخبرني': ['فضل', 'محور'],
+                    'عايز اعرف': ['محور', 'فضل'],
+                    'عايزه اعرف': ['محور', 'فضل'],
+                    'حاجه': ['فضل'], // "قولي حاجة" → فضل
+                    'حاجة': ['فضل'],
+                    'شوية': ['محور'], // "قولي شوية عنها" → محور
+                    'كده': ['تسمية'], // "ليه كده" → سبب التسمية
+                    'اي': ['معلومات'], // "أي معلومات" → معلومات عامة
+                };
+                
+                for (const [vague, topics] of Object.entries(vagueQuestions)) {
+                    if (processed.includes(vague)) {
+                        implicitZumarContext.topic = topics[0];
+                        implicitZumarContext.needsMoreInfo = false;
+                        break;
+                    }
+                }
+                
+                return implicitZumarContext;
+            },
+
+            // ═══════════════════════════════════════════════════════════
+            // خوارزمية معالجة النص المتطورة (Ultra-Advanced NLP)
+            // ═══════════════════════════════════════════════════════════
+            preprocessText(text) {
+                return text.toLowerCase()
+                    .replace(/[أإآ]/g, 'ا')
+                    .replace(/ة/g, 'ه')
+                    .replace(/ى/g, 'ي')
+                    .replace(/[؟?!]/g, '')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+            },
+
+            // ═══════════════════════════════════════════════════════════
+            // خوارزمية Fuzzy Matching - تطابق ضبابي ذكي
+            // ═══════════════════════════════════════════════════════════
+            fuzzyMatch(word, target) {
+                word = this.preprocessText(word);
+                target = this.preprocessText(target);
+                
+                // مطابقة كاملة
+                if (word === target) return 1.0;
+                
+                // يحتوي على
+                if (word.includes(target) || target.includes(word)) return 0.8;
+                
+                // Levenshtein distance (مسافة التشابه)
+                const len1 = word.length, len2 = target.length;
+                const matrix = Array(len1 + 1).fill(null).map(() => Array(len2 + 1).fill(0));
+                
+                for (let i = 0; i <= len1; i++) matrix[i][0] = i;
+                for (let j = 0; j <= len2; j++) matrix[0][j] = j;
+                
+                for (let i = 1; i <= len1; i++) {
+                    for (let j = 1; j <= len2; j++) {
+                        const cost = word[i - 1] === target[j - 1] ? 0 : 1;
+                        matrix[i][j] = Math.min(
+                            matrix[i - 1][j] + 1,
+                            matrix[i][j - 1] + 1,
+                            matrix[i - 1][j - 1] + cost
+                        );
+                    }
+                }
+                
+                const distance = matrix[len1][len2];
+                const maxLen = Math.max(len1, len2);
+                return 1 - (distance / maxLen);
+            },
+
+            // ═══════════════════════════════════════════════════════════
+            // Semantic Analysis - تحليل معنوي متقدم
+            // ═══════════════════════════════════════════════════════════
+            semanticAnalysis(text) {
+                const processed = this.preprocessText(text);
+                const words = processed.split(' ');
+                
+                // كشف المعاني الدلالية
+                const semantics = {
+                    isQuestion: false,
+                    isRequest: false,
+                    wantsMore: false,
+                    wantsExpansion: false,
+                    topic: null,
+                    sentiment: 'neutral',
+                    urgency: 0
+                };
+                
+                // تحليل نوع الجملة
+                const questionWords = ['ما', 'ماذا', 'ايه', 'كيف', 'لماذا', 'ليه', 'هل', 'كم', 'من', 'اين', 'متى', 'اي'];
+                semantics.isQuestion = questionWords.some(q => words.includes(q));
+                
+                const requestWords = ['عايز', 'اريد', 'ابغى', 'نفسي', 'ممكن', 'لو سمحت', 'هات', 'اعطي', 'قول'];
+                semantics.isRequest = requestWords.some(r => processed.includes(r));
+                
+                // كشف طلب التوسع بذكاء
+                const moreWords = ['مزيد', 'اكثر', 'زود', 'وضح', 'فصل', 'شرح', 'كمل', 'زيد'];
+                const expansionWords = ['اطول', 'توسع', 'بالتفصيل', 'كامل', 'شامل', 'موسع'];
+                
+                semantics.wantsMore = moreWords.some(w => processed.includes(w));
+                semantics.wantsExpansion = expansionWords.some(w => processed.includes(w));
+                
+                // تحليل المشاعر
+                const positiveWords = ['شكر', 'جميل', 'رائع', 'ممتاز', 'عظيم', 'تمام', 'حلو'];
+                const negativeWords = ['مش فاهم', 'ما فهمتش', 'غلط', 'مش واضح'];
+                
+                if (positiveWords.some(w => processed.includes(w))) semantics.sentiment = 'positive';
+                if (negativeWords.some(w => processed.includes(w))) semantics.sentiment = 'negative';
+                
+                // قياس مستوى الإلحاح
+                const urgencyWords = ['بسرعه', 'ضروري', 'مهم', 'الان', 'دلوقتي', 'حالا'];
+                semantics.urgency = urgencyWords.filter(w => processed.includes(w)).length;
+                
+                return semantics;
+            },
+
+            // خوارزمية فهم القصد المتطورة (Advanced Intent Recognition)
+            detectIntent(text) {
+                const processed = this.preprocessText(text);
+                
+                // 1. كشف طلب التوسع والتفصيل (أهم شيء!)
+                const expansionPatterns = {
+                    high: ['اطول', 'أطول', 'توسع', 'تفصيل اكثر', 'تفصيل أكثر', 'شرح موسع', 'شرح كامل', 'بالتفصيل الممل'],
+                    medium: ['مزيد', 'اكثر', 'أكثر', 'زود', 'وضح', 'فصل', 'شرح', 'تفصيل', 'كامل', 'كمل'],
+                    low: ['المزيد', 'معلومات', 'ممكن', 'عايز', 'اريد', 'نفسي']
+                };
+                
+                for (const [level, patterns] of Object.entries(expansionPatterns)) {
+                    if (patterns.some(p => processed.includes(p))) {
+                        return { 
+                            type: 'request_expansion', 
+                            level: level,
+                            confidence: level === 'high' ? 1.0 : (level === 'medium' ? 0.9 : 0.7)
+                        };
+                    }
+                }
+                
+                // 2. كشف طلب إعادة الشرح بطريقة مختلفة
+                const rephPatterns = ['بطريقه تانيه', 'اعيد', 'كرر', 'فهمني', 'ما فهمتش'];
+                if (rephPatterns.some(p => processed.includes(p))) {
+                    return { type: 'rephrase', confidence: 0.95 };
+                }
+                
+                // 3. كشف التحية
+                const greetPatterns = ['سلام', 'مرحب', 'هلا', 'اهلا', 'السلام', 'هاي', 'مساء', 'صباح'];
+                if (greetPatterns.some(p => processed.includes(p))) {
+                    return { type: 'greeting', confidence: 1.0 };
+                }
+                
+                // 4. كشف الشكر
+                const thankPatterns = ['شكر', 'جزاك', 'بارك', 'يعطيك', 'تسلم', 'ممتاز', 'رائع', 'جميل'];
+                if (thankPatterns.some(p => processed.includes(p))) {
+                    return { type: 'thanks', confidence: 1.0 };
+                }
+                
+                // 5. كشف السؤال
+                const questionWords = ['ما', 'ماذا', 'ايه', 'كيف', 'لماذا', 'ليه', 'هل', 'كم', 'من', 'اين'];
+                const isQuestion = questionWords.some(p => processed.split(' ').includes(p));
+                
+                return { 
+                    type: 'question', 
+                    confidence: isQuestion ? 0.8 : 0.5 
+                };
+            },
+
+            // ═══════════════════════════════════════════════════════════
+            // خوارزمية مطابقة الموضوع الذكية (Smart Topic Matching)
+            // تستخدم Fuzzy Matching + Semantic Analysis
+            // ═══════════════════════════════════════════════════════════
+            findBestTopic(text) {
+                const processed = this.preprocessText(text);
+                const words = processed.split(' ');
+                let bestMatch = { topic: null, score: 0, confidence: 0 };
+                
+                for (const [topic, data] of Object.entries(this.knowledgeBase)) {
+                    let score = 0;
+                    let matches = 0;
+                    const keywords = data.keywords;
+                    
+                    for (const keyword of keywords) {
+                        const processedKeyword = this.preprocessText(keyword);
+                        
+                        // 1. مطابقة كاملة في النص (أعلى وزن)
+                        if (processed.includes(processedKeyword)) {
+                            score += 15;
+                            matches++;
+                        }
+                        
+                        // 2. مطابقة الكلمات الفردية (وزن متوسط)
+                        for (const word of words) {
+                            if (word.length < 2) continue; // تجاهل الكلمات القصيرة جداً
+                            
+                            // استخدام Fuzzy Matching
+                            const similarity = this.fuzzyMatch(word, processedKeyword);
+                            
+                            if (similarity > 0.85) {
+                                score += 10 * similarity;
+                                matches++;
+                            } else if (similarity > 0.7) {
+                                score += 5 * similarity;
+                            }
+                        }
+                        
+                        // 3. مطابقة جزئية ذكية
+                        if (processedKeyword.length >= 3) {
+                            if (processed.includes(processedKeyword.substring(0, 3))) {
+                                score += 3;
+                            }
+                        }
+                    }
+                    
+                    // حساب الثقة بناءً على عدد المطابقات
+                    const confidence = matches > 0 ? Math.min(matches / keywords.length, 1.0) : 0;
+                    
+                    if (score > bestMatch.score) {
+                        bestMatch = { topic, score, confidence };
+                    }
+                }
+                
+                // استخدام Context Inference إذا فشلت المطابقة المباشرة
+                if (bestMatch.confidence <= 0.3) {
+                    const context = this.inferContext(text);
+                    if (context.topic) {
+                        return context.topic; // استنتاج ذكي من السياق!
+                    }
+                }
+                
+                // نرجع الموضوع إذا كانت الثقة معقولة
+                return bestMatch.confidence > 0.2 ? bestMatch.topic : null;
+            },
+
+            // ═══════════════════════════════════════════════════════════
+            // خوارزمية توليد الإجابة الخارقة (Ultra-Smart Response Generation)
+            // تستخدم: Semantic Analysis + Context Inference + Smart Fallback
+            // ═══════════════════════════════════════════════════════════
+            generateResponse(text) {
+                // ═══ استنتاج السياق أولاً ═══
+                const contextInference = this.inferContext(text);
+                
+                // حفظ في الذاكرة مع تحليل دلالي
+                const semantics = this.semanticAnalysis(text);
+                this.conversationMemory.push({ 
+                    text, 
+                    semantics,
+                    contextInference,
+                    timestamp: Date.now() 
+                });
+                
+                if (this.conversationMemory.length > 20) {
+                    this.conversationMemory.shift();
+                }
+                
+                // حفظ السياق الدلالي
+                this.semanticContext = semantics;
+                
+                // كشف القصد التقليدي
+                const intent = this.detectIntent(text);
+                
+                // ═══ معالجة ذكية جداً لطلب التوسع ═══
+                if (intent.type === 'request_expansion' || semantics.wantsMore || semantics.wantsExpansion) {
+                    if (!this.lastTopic || !this.knowledgeBase[this.lastTopic]) {
+                        // حتى لو ما فيش موضوع سابق، نحاول نستنتج من السياق
+                        if (contextInference.topic && this.knowledgeBase[contextInference.topic]) {
+                            this.lastTopic = contextInference.topic;
+                            this.detailLevel = 'short';
+                        } else {
+                            return `أهلاً! لسه ما سألتيني سؤال 😊\n\n**جربي تسأليني:**\n• ما فضل السورة؟\n• ليه اسمها الزمر؟\n• قوليلي عن آية الرجاء\n• السورة بتتكلم عن إيه؟\n\nبعدين قولي "المزيد" أو "أطول"!`;
+                        }
+                    }
+                    
+                    this.expansionRequests++;
+                    
+                    // توسع ذكي تدريجي
+                    if (semantics.wantsExpansion && this.detailLevel !== 'expanded') {
+                        if (this.knowledgeBase[this.lastTopic].expanded) {
+                            this.detailLevel = 'expanded';
+                            this.lastResponse = this.knowledgeBase[this.lastTopic].expanded;
+                            return this.lastResponse + '\n\n✅ **ده كل اللي عندي من معلومات!**';
+                        }
+                    }
+                    
+                    if (this.detailLevel === 'short') {
+                        this.detailLevel = 'detailed';
+                        this.lastResponse = this.knowledgeBase[this.lastTopic].detailed;
+                        return this.lastResponse + '\n\n💡 **عايزة أكثر؟** قولي "أطول"!';
+                    } 
+                    else if (this.detailLevel === 'detailed') {
+                        if (this.knowledgeBase[this.lastTopic].expanded) {
+                            this.detailLevel = 'expanded';
+                            this.lastResponse = this.knowledgeBase[this.lastTopic].expanded;
+                            return this.lastResponse + '\n\n✅ **ده كل التفاصيل!**';
+                        } else {
+                            return `📖 **شرحتلك كل حاجة!**\n\nعايزة:\n• تسأليني عن حاجة تانية؟\n• توضيح نقطة معينة؟`;
+                        }
+                    } 
+                    else {
+                        return `📚 **شرحت الموضوع بالكامل!**\n\nممكن:\n• تسأليني سؤال تاني\n• أوضحلك نقطة معينة`;
+                    }
+                }
+                
+                // ═══ معالجة التحية ═══
+                if (intent.type === 'greeting') {
+                    this.resetContext();
+                    const greetings = [
+                        `وعليكم السلام! 🌙\n\nأهلاً بيكي! أنا هنا عشان أساعدك تفهمي سورة الزمر.`,
+                        `السلام عليكم! 🌟\n\nأهلاً! نورتيني، اسأليني أي حاجة عن السورة.`,
+                        `وعليكم السلام! 📖\n\nمرحباً بيكي! عايزة تعرفي إيه عن سورة الزمر؟`
+                    ];
+                    const greeting = greetings[Math.floor(Math.random() * greetings.length)];
+                    return greeting + '\n\n**أقدر أساعدك في:**\n• الفضل والمميزات\n• سبب التسمية\n• آية الرجاء\n• الموضوع والأقسام\n• أي حاجة تانية!\n\n💡 قولي "المزيد" للتفاصيل، "أطول" للشرح الكامل!';
+                }
+                
+                // ═══ معالجة الشكر ═══
+                if (intent.type === 'thanks' || semantics.sentiment === 'positive') {
+                    const thanks = [
+                        `العفو! ❤️ نورتيني`,
+                        `ولا يهمك! 😊 أي خدمة`,
+                        `متشكرينش! 📖 أنا هنا عشانك`,
+                        `تسلميلي! ✨ في أي وقت`
+                    ];
+                    return thanks[Math.floor(Math.random() * thanks.length)] + '\n\nعندك سؤال تاني؟';
+                }
+                
+                // ═══ البحث الذكي مع Context Inference ═══
+                let topic = this.findBestTopic(text);
+                
+                // إذا مالقيناش موضوع، نستخدم Context Inference
+                if (!topic && contextInference.topic) {
+                    topic = contextInference.topic;
+                }
+                
+                if (topic) {
+                    // موضوع جديد
+                    this.lastTopic = topic;
+                    this.detailLevel = 'short';
+                    this.expansionRequests = 0;
+                    this.lastResponse = this.knowledgeBase[topic].short;
+                    
+                    return this.lastResponse + '\n\n💡 **عايزة تفاصيل؟**\n• قولي "المزيد" → معلومات أكتر\n• قولي "أطول" → شرح كامل';
+                }
+                
+                // ═══ رد ذكي للأسئلة الغامضة جداً ═══
+                if (semantics.sentiment === 'negative') {
+                    return `آسف لو مش واضح! 😊\n\nخليني أساعدك أحسن.\n\n**اسأليني بأي طريقة:**\n• ما فضلها؟\n• ليه اسمها كده؟\n• قوليلي عنها\n• عايزة أعرف حاجة\n\nأنا هنا عشانك! ❤️`;
+                }
+                
+                // ═══ رد مفتوح وذكي ═══
+                const openResponses = [
+                    `أهلاً! أنا خبيرك في سورة الزمر 📖\n\n**اسأليني بأي طريقة:**\n• قوليلي حاجة عنها\n• ليه اسمها الزمر؟\n• إيه فضلها؟\n• بتتكلم عن إيه؟\n\nأنا هنا عشان أساعدك!`,
+                    
+                    `مرحباً! 🌟\n\n**أقدر أفيدك في:**\n• الفضل والمميزات\n• سبب التسمية\n• آية الرجاء\n• موضوع السورة\n• عدد الآيات\n\nاسأليني زي ما تحبي!`,
+                    
+                    `أهلاً بيكي! 📚\n\n**يمكنني أساعدك:**\n• ما فضل السورة؟\n• ليه اسمها كده؟\n• عن إيه بتتكلم؟\n• كام آية؟\n\nقولي أي حاجة في بالك!`
+                ];
+                
+                return openResponses[Math.floor(Math.random() * openResponses.length)] + '\n\n💡 **بعد ما أجاوب:** قولي "المزيد" أو "أطول" للتفاصيل!';
+            },
+            
+            // وظيفة مساعدة: الحصول على اسم الموضوع بالعربية
+            getTopicName(topic) {
+                const names = {
+                    'فضل': 'فضل السورة',
+                    'تسمية': 'سبب التسمية',
+                    'رجاء': 'آية الرجاء',
+                    'محور': 'محور السورة',
+                    'معلومات': 'معلومات السورة'
+                };
+                return names[topic] || 'هذا الموضوع';
+            },
+            
+            // إعادة تعيين السياق
+            resetContext() {
+                this.lastTopic = null;
+                this.lastResponse = '';
+                this.detailLevel = 'short';
+                this.expansionRequests = 0;
+            }
+        };
+
+        // Send message
+        async function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            addMessage(message, 'user');
+            chatInput.value = '';
+            chatSend.disabled = true;
+
+            const typingId = addTypingIndicator();
+
+            setTimeout(() => {
+                removeTypingIndicator(typingId);
+                const response = AdvancedZumarAI.generateResponse(message);
+                addMessage(response, 'ai');
+                chatSend.disabled = false;
+            }, 400 + Math.random() * 600);
+        }
+
+        chatSend.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        function addMessage(text, type) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message ${type}`;
+            
+            let formattedText = text;
+            
+            if (type === 'ai') {
+                // Parse and format the AI response properly
+                formattedText = formatAIResponse(text);
+            } else {
+                // Simple line breaks for user messages
+                formattedText = text.replace(/\n/g, '<br>');
+            }
+            
+            messageDiv.innerHTML = `
+                <div class="message-avatar ${type}">
+                    <i class="fas fa-${type === 'user' ? 'user' : 'robot'}"></i>
+                </div>
+                <div class="message-content ${type}">
+                    ${formattedText}
+                </div>
+            `;
+            
+            chatMessages.appendChild(messageDiv);
+            
+            // Smooth scroll to bottom
+            setTimeout(() => {
+                chatMessages.scrollTo({
+                    top: chatMessages.scrollHeight,
+                    behavior: 'smooth'
+                });
+            }, 100);
+        }
+
+        function formatAIResponse(text) {
+            let formatted = text;
+            
+            // Split into lines
+            let lines = formatted.split('\n');
+            let result = '';
+            let inList = false;
+            
+            for (let i = 0; i < lines.length; i++) {
+                let line = lines[i].trim();
+                
+                if (!line) {
+                    // Empty line - close list if open
+                    if (inList) {
+                        result += '</div>';
+                        inList = false;
+                    }
+                    result += '<br>';
+                    continue;
+                }
+                
+                // Check for main title (starts with ##)
+                if (line.startsWith('##')) {
+                    if (inList) {
+                        result += '</div>';
+                        inList = false;
+                    }
+                    result += `<span class="msg-title">${line.replace(/^##\s*/, '')}</span>`;
+                    continue;
+                }
+                
+                // Check for heading (starts with **)
+                if (line.startsWith('**') && line.endsWith('**')) {
+                    if (inList) {
+                        result += '</div>';
+                        inList = false;
+                    }
+                    result += `<span class="msg-heading">${line.replace(/\*\*/g, '')}</span>`;
+                    continue;
+                }
+                
+                // Check for Quranic verse (contains quotes)
+                if (line.includes('"') || line.includes('﴿') || line.includes('﴾')) {
+                    if (inList) {
+                        result += '</div>';
+                        inList = false;
+                    }
+                    result += `<div class="msg-verse">${line}</div>`;
+                    continue;
+                }
+                
+                // Check for bullet point
+                if (line.startsWith('•') || line.startsWith('-') || line.match(/^\d+\./)) {
+                    if (!inList) {
+                        result += '<div class="msg-list">';
+                        inList = true;
+                    }
+                    let content = line.replace(/^[•\-]\s*/, '').replace(/^\d+\.\s*/, '');
+                    result += `<div class="msg-list-item">${content}</div>`;
+                    continue;
+                }
+                
+                // Check for note/info (starts with ملاحظة: or تنبيه:)
+                if (line.startsWith('ملاحظة:') || line.startsWith('تنبيه:') || line.startsWith('📌')) {
+                    if (inList) {
+                        result += '</div>';
+                        inList = false;
+                    }
+                    result += `<div class="msg-note">${line}</div>`;
+                    continue;
+                }
+                
+                // Regular paragraph
+                if (inList) {
+                    result += '</div>';
+                    inList = false;
+                }
+                result += `<p>${line}</p>`;
+            }
+            
+            // Close list if still open
+            if (inList) {
+                result += '</div>';
+            }
+            
+            return result;
+        }
+
+        function addTypingIndicator() {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'chat-message';
+            typingDiv.id = 'typing-indicator';
+            
+            typingDiv.innerHTML = `
+                <div class="message-avatar ai">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="typing-indicator">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+            
+            chatMessages.appendChild(typingDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            return 'typing-indicator';
+        }
+
+        function removeTypingIndicator(id) {
+            const indicator = document.getElementById(id);
+            if (indicator) {
+                indicator.remove();
+            }
+        }
+    </script>
+</body>
+</html>
